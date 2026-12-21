@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>USHI Systems | Home</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
@@ -15,9 +15,11 @@
             </a>
             <div class="nav-links">
                 <a href="index.html" class="active">HOME</a>
-                <a href="ushi.html">USHI</a>
-                <a href="about us.html">About USHI</a>
-                <a href="exam.html">EXAM</a>
+                <a href="pages/ushi.html">USHI</a>
+                <a href="pages/about.html">About USHI</a>
+                <a href="pages/logs.html">LOGS</a>
+                <a href="pages/burmalda.html">БУРМАЛДА</a>
+                <a href="pages/exam.html">EXAM</a>
             </div>
         </div>
     </nav>
@@ -30,13 +32,13 @@
                     <h1>Система пацанского акустического мониторинга серверной</h1>
                     <p class="subtitle">Аппаратно-программный комплекс контроля серверной Югорского Пацанского Колледжа. Мгновенный пеленг звона чекунов, блокировка попыток помыться и прямая телеметрия демонам UNIX-систем в радиусе до 45 метров.</p>
                     <div class="btn-group">
-                        <a href="ushi.html" class="btn-primary">Изучить спецификацию</a>
-                        <a href="exam.html" class="btn-secondary">Пройти аттестацию</a>
+                        <a href="pages/ushi.html" class="btn-primary">Изучить спецификацию</a>
+                        <a href="pages/exam.html" class="btn-secondary">Пройти аттестацию</a>
                     </div>
                 </div>
 
                 <div class="media-frame">
-                    <img src="ushi.png" alt="Главный локатор USHI">
+                    <img src="img/ushi.png" alt="Главный локатор USHI">
                     <div class="media-caption">
                         <span>УШНОЙ МАЭСТРО</span>
                     </div>
@@ -65,6 +67,105 @@
 
         <section class="container">
             <div class="section-header">
+                <h2>Статус системы</h2>
+                <p>Оперативная сводка по серверной ЮПК в реальном времени.</p>
+            </div>
+            <div class="status-grid">
+                <div class="status-card">
+                    <span class="status-card-label">UPTIME СЕРВЕРНОЙ</span>
+                    <div class="status-card-value"><span class="status-dot-inline"></span> 99.98%</div>
+                    <p class="status-card-note">С последнего ритуала перезагрузки демонов</p>
+                </div>
+                <div class="status-card">
+                    <span class="status-card-label">УРОВЕНЬ УГРОЗЫ</span>
+                    <div class="status-card-value status-warning">ОРАНЖЕВЫЙ</div>
+                    <p class="status-card-note">Повышенная активность ИСиП в коридоре</p>
+                </div>
+                <div class="status-card">
+                    <span class="status-card-label">АКТИВНЫХ ДЕМОНОВ UNIX</span>
+                    <div class="status-card-value">13 / 13</div>
+                    <p class="status-card-note">Все демоны на посту, шаманство стабильно</p>
+                </div>
+                <div class="status-card">
+                    <span class="status-card-label">ПОСЛЕДНИЙ ПЕРЕХВАТ</span>
+                    <div class="status-card-value">14:07</div>
+                    <p class="status-card-note">Попытка водных процедур neutralized</p>
+                </div>
+                <div class="status-card status-card-alert">
+                    <span class="status-card-label">ДНЕЙ БЕЗ ПОПЫТКИ ПОМЫТЬСЯ</span>
+                    <div class="status-card-value status-danger" id="wash-counter">0</div>
+                    <p class="status-card-note">Рекорд: 0 дней. Счётчик сбрасывается сам.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Последние инциденты</h2>
+                <p>Свежая лента событий, зафиксированных локаторами УШИ.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card incident-card">
+                    <div class="incident-meta">
+                        <span class="incident-type type-water">ВОДА</span>
+                        <span class="incident-time">14:07</span>
+                    </div>
+                    <h3>Попытка помыться — пресечена</h3>
+                    <p>Датчик влажности зафиксировал шум воды в секторе Б. Главный шутер выехал по адресу, отговорка не принята.</p>
+                </div>
+                <div class="card incident-card">
+                    <div class="incident-meta">
+                        <span class="incident-type type-chekun">ЧЕКУН</span>
+                        <span class="incident-time">13:42</span>
+                    </div>
+                    <h3>Звон чекуна в аудитории 3.14 — пеленгован</h3>
+                    <p>Ушастый уловил характерный звон тары в рюкзаке на заднем ряду ИСиП. Координаты переданы Краснолицему.</p>
+                </div>
+                <div class="card incident-card">
+                    <div class="incident-meta">
+                        <span class="incident-type type-ritual">ШАМАНСТВО</span>
+                        <span class="incident-time">12:15</span>
+                    </div>
+                    <h3>Несанкционированный ритуал над демонами UNIX</h3>
+                    <p>Зафиксирован самовольный рестарт сервиса без одобрения старшего оператора. Демоны успокоены, лог записан.</p>
+                </div>
+                <div class="card incident-card">
+                    <div class="incident-meta">
+                        <span class="incident-type type-chekun">ЧЕКУН</span>
+                        <span class="incident-time">11:03</span>
+                    </div>
+                    <h3>Скрытый провоз чекунов — перехвачен</h3>
+                    <p>Пакет с металлической тарой обнаружен при проходе в серверную. Хокаге пойзоныч прибыл на точку за 12 секунд.</p>
+                </div>
+            </div>
+            <div style="margin-top: 1.75rem;">
+                <a href="pages/logs.html" class="btn-secondary">Смотреть все логи</a>
+            </div>
+        </section>
+
+        <section class="container" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Показания свидетелей ИСиП</h2>
+                <p>Официальные (почти) комментарии очевидцев после контакта с системой УШИ.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card quote-card">
+                    <p class="quote-text">«Я просто рюкзак открыл, а оно уже запищало. Я даже чекун не доставал, он сам звякнул. Клянусь.»</p>
+                    <div class="quote-author">— Студент ИСиП, 2 курс</div>
+                </div>
+                <div class="card quote-card">
+                    <p class="quote-text">«Сказал, что в туалет. Ушастый развернулся раньше, чем я встал. Теперь хожу только по расписанию.»</p>
+                    <div class="quote-author">— Анонимный свидетель, сектор Б</div>
+                </div>
+                <div class="card quote-card">
+                    <p class="quote-text">«Мы думали JARVIS — это миф. Потом дверь открылась и приехал шутер. Миф оказался очень быстрым.»</p>
+                    <div class="quote-author">— Очевидец с задней парты</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="padding-top: 0;">
+            <div class="section-header">
                 <h2>Ключевые модули архитектуры</h2>
                 <p>Инженерные подсистемы, обеспечивающие тотальный контроль серверной и коридоров ИСиП.</p>
             </div>
@@ -88,6 +189,6 @@
         </section>
     </main>
 
-    <script src="main.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

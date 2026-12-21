@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USHI Systems | Logs</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                USHI.HACK
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">HOME</a>
+                <a href="ushi.html">USHI</a>
+                <a href="about.html">About USHI</a>
+                <a href="logs.html" class="active">LOGS</a>
+                <a href="burmalda.html">БУРМАЛДА</a>
+                <a href="exam.html">EXAM</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="container">
+            <div class="badge">ЖУРНАЛ ПЕРЕХВАТА // USHI-LOG</div>
+            <h1>Логи перехвата</h1>
+            <p class="subtitle">Лента фейковых, но абсолютно правдоподобных событий, зафиксированных локаторами УШИ в серверной и коридорах ЮПК.</p>
+
+            <div class="log-filters">
+                <button class="filter-btn active" data-filter="all">ВСЕ</button>
+                <button class="filter-btn" data-filter="chekun">ЧЕКУН</button>
+                <button class="filter-btn" data-filter="water">ВОДА</button>
+                <button class="filter-btn" data-filter="ritual">ШАМАНСТВО</button>
+            </div>
+
+            <div class="log-list" id="log-list">
+                <article class="log-entry" data-type="water">
+                    <div class="log-time">14:07:22</div>
+                    <div><span class="incident-type type-water">ВОДА</span></div>
+                    <div class="log-msg">
+                        <h3>Попытка помыться — пресечена</h3>
+                        <p>Датчик влажности зафиксировал шум воды в секторе Б. Александро Жук выехал по адресу, отговорка не принята.</p>
+                    </div>
+                    <div class="log-severity sev-high">HIGH</div>
+                </article>
+
+                <article class="log-entry" data-type="chekun">
+                    <div class="log-time">13:42:09</div>
+                    <div><span class="incident-type type-chekun">ЧЕКУН</span></div>
+                    <div class="log-msg">
+                        <h3>Звон чекуна в аудитории 3.14 — пеленгован</h3>
+                        <p>Ушастый уловил характерный звон тары в рюкзаке на заднем ряду ИСиП. Координаты переданы Краснолицему.</p>
+                    </div>
+                    <div class="log-severity sev-high">HIGH</div>
+                </article>
+
+                <article class="log-entry" data-type="ritual">
+                    <div class="log-time">12:15:47</div>
+                    <div><span class="incident-type type-ritual">ШАМАНСТВО</span></div>
+                    <div class="log-msg">
+                        <h3>Несанкционированный ритуал над демонами UNIX</h3>
+                        <p>Зафиксирован самовольный рестарт сервиса без одобрения старшего оператора. Демоны успокоены, лог записан.</p>
+                    </div>
+                    <div class="log-severity sev-med">MEDIUM</div>
+                </article>
+
+                <article class="log-entry" data-type="chekun">
+                    <div class="log-time">11:03:31</div>
+                    <div><span class="incident-type type-chekun">ЧЕКУН</span></div>
+                    <div class="log-msg">
+                        <h3>Скрытый провоз чекунов — перехвачен</h3>
+                        <p>Пакет с металлической тарой обнаружен при проходе в серверную. Хокаге пойзоныч прибыл на точку за 12 секунд.</p>
+                    </div>
+                    <div class="log-severity sev-high">HIGH</div>
+                </article>
+
+                <article class="log-entry" data-type="water">
+                    <div class="log-time">10:44:05</div>
+                    <div><span class="incident-type type-water">ВОДА</span></div>
+                    <div class="log-msg">
+                        <h3>Подозрительный всплеск в раковине</h3>
+                        <p>JARVIS распознал звук открытого крана. Объект заявил «руки просто сполоснуть». Запрос отклонён, инцидент записан.</p>
+                    </div>
+                    <div class="log-severity sev-med">MEDIUM</div>
+                </article>
+
+                <article class="log-entry" data-type="ritual">
+                    <div class="log-time">09:58:18</div>
+                    <div><span class="incident-type type-ritual">ШАМАНСТВО</span></div>
+                    <div class="log-msg">
+                        <h3>Плановый ритуал перезагрузки демонов</h3>
+                        <p>Оператор демонов UNIX провёл согласованный перезапуск. Все 13 демонов вернулись на пост, uptime сохранён.</p>
+                    </div>
+                    <div class="log-severity sev-low">LOW</div>
+                </article>
+
+                <article class="log-entry" data-type="chekun">
+                    <div class="log-time">09:21:54</div>
+                    <div><span class="incident-type type-chekun">ЧЕКУН</span></div>
+                    <div class="log-msg">
+                        <h3>Массовый завоз тары в корпус</h3>
+                        <p>Локаторы зафиксировали серию из 7 звонов в течение минуты. Логист чекунов вызван для разбирательства.</p>
+                    </div>
+                    <div class="log-severity sev-med">MEDIUM</div>
+                </article>
+
+                <article class="log-entry" data-type="water">
+                    <div class="log-time">08:36:02</div>
+                    <div><span class="incident-type type-water">ВОДА</span></div>
+                    <div class="log-msg">
+                        <h3>Ложная тревога: конденсат с трубы</h3>
+                        <p>Сенсор сработал на капли, но визуальный контроль подтвердил отсутствие водных процедур. Статус: ложноположительное.</p>
+                    </div>
+                    <div class="log-severity sev-low">LOW</div>
+                </article>
+
+                <article class="log-entry" data-type="ritual">
+                    <div class="log-time">08:05:40</div>
+                    <div><span class="incident-type type-ritual">ШАМАНСТВО</span></div>
+                    <div class="log-msg">
+                        <h3>Попытка вызвать демона без мандата</h3>
+                        <p>Студент ИСиП открыл терминал и набрал запрещённую команду. Сессия завершена, доступ к серверной ограничен.</p>
+                    </div>
+                    <div class="log-severity sev-high">HIGH</div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
