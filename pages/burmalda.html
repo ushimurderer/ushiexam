@@ -28,7 +28,7 @@
         <section class="container">
             <div class="badge">КАЗИНО СЕРВЕРНОЙ // БУРМАЛДА</div>
             <h1>Колесо Бурмалды</h1>
-            <p class="subtitle">Крути колесо, ставь чекун и принимай судьбу. Демоны UNIX уже сделали свои ставки.</p>
+            <p class="subtitle">Крути колесо, ставь чекун и принимай судьбу. Демоны UNIX уже сделали свои ставки. Не хватает чекунов — нафарми их в <a href="exam.html" style="color: var(--accent-signal);">EXAM</a> (+5 за каждые 10 ушей).</p>
 
             <div class="burmalda-layout">
                 <div class="wheel-panel">
@@ -108,6 +108,7 @@
         }
         function saveBalance() {
             localStorage.setItem(STORAGE_KEY, String(balance));
+            if (window.ushiBank) window.ushiBank.renderBadge();
         }
         function renderBalance() {
             balanceEl.textContent = String(balance);
@@ -146,7 +147,6 @@
                 ctx.restore();
             }
 
-            // center cap
             ctx.beginPath();
             ctx.arc(cx, cy, 34, 0, Math.PI * 2);
             ctx.fillStyle = '#0c1017';
@@ -195,7 +195,7 @@
                 return;
             }
             if (bet > balance) {
-                resultEl.innerHTML = '<strong>Ошибка:</strong> не хватает чекунов. Попроси у Хокаге или нажми «Сброс».';
+                resultEl.innerHTML = '<strong>Ошибка:</strong> не хватает чекунов. Нафарми в <a href="exam.html" style="color: var(--accent-signal);">EXAM</a> или нажми «Сброс».';
                 return;
             }
 
@@ -229,28 +229,45 @@
             requestAnimationFrame(animate);
         }
 
-        function finishSpin(bet) {
+                    function finishSpin(bet) {
             const prize = prizes[getResultIndex()];
-            const net = prize.delta(bet); // net relative to bet
-            balance = balance + bet + net; // return stake + net
+            const net = prize.delta(bet);
+            balance = Math.max(0, balance + bet + net);
             saveBalance();
             renderBalance();
 
             if (net > 0) {
                 resultEl.innerHTML = '<strong>Выпало:</strong> ' + prize.label + '. Выигрыш: <strong>+' + net + ' чекун.</strong> Баланс обновлён.';
+                if (window.ushiLogs) {
+                    window.ushiLogs.add(
+                        'chekun',
+                        'Бурмалда: занос +' + net + ' чекун. (' + prize.label + ')',
+                        'Ставка ' + bet + ' чекун. сыграла. Хокаге пойзоныч одобрил выдачу из общака серверной.',
+                        prize.label === 'Автомат' ? 'HIGH' : 'LOW'
+                    );
+                }
             } else if (net < 0) {
                 resultEl.innerHTML = '<strong>Выпало:</strong> ' + prize.label + '. Потеря: <strong>' + net + ' чекун.</strong> Ставка сгорела.';
+                if (window.ushiLogs) {
+                    window.ushiLogs.add(
+                        'ritual',
+                        'Бурмалда: слив ' + Math.abs(net) + ' чекун. (' + prize.label + ')',
+                        'Ставка ' + bet + ' чекун. ушла в фонд демонов UNIX. Баланс после прокрута: ' + balance + ' чекун.',
+                        balance === 0 ? 'HIGH' : 'MEDIUM'
+                    );
+                }
             } else {
                 resultEl.innerHTML = '<strong>Выпало:</strong> ' + prize.label + '. Пусто. Ставка возвращена.';
             }
 
             if (balance <= 0) {
-                resultEl.innerHTML += ' <br><strong>Баланс 0.</strong> Нажми «Сброс», чтобы Хокаге подкинул чекунов.';
+                resultEl.innerHTML += ' <br><strong>Баланс 0.</strong> Иди лови ушей в <a href="exam.html" style="color: var(--accent-signal);">EXAM</a> или нажми «Сброс».';
             }
 
             spinning = false;
             spinBtn.disabled = false;
         }
+
 
         document.querySelectorAll('[data-bet]').forEach((btn) => {
             btn.addEventListener('click', () => {
