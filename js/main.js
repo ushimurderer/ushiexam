@@ -357,6 +357,23 @@ document.addEventListener('DOMContentLoaded', () => {
         output.scrollTop = output.scrollHeight;
     }
 
+    async function askJarvis(question) {
+        if (!AI_WORKER_URL || AI_WORKER_URL.includes('YOUR-WORKER')) {
+            return { ok: false, error: 'AI_WORKER_URL не настроен.' };
+        }
+        const r = await fetch(AI_WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: question })
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+            const detail = data && (data.error || data.detail) ? (data.error + (data.detail ? ': ' + data.detail : '')) : ('HTTP ' + r.status);
+            return { ok: false, error: detail };
+        }
+        return { ok: true, reply: String(data.reply || 'Пустой ответ.') };
+    }
+
     function toggleTerminal(forceState) {
         const shouldOpen = typeof forceState === 'boolean'
             ? forceState
@@ -390,6 +407,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const PROMO_KEY = 'ushi_term_promo_used';
+    // URL AI-прокси (Cloudflare Worker уже задеплоен; для Vercel можно заменить на '/api/chat')
+    const AI_WORKER_URL = window.USHI_AI_URL || 'https://ushi-ai.brezinkirill9.workers.dev';
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -406,6 +425,15 @@ document.addEventListener('DOMContentLoaded', () => {
             printLine('• <strong>demons</strong> — проверить статус 13 демонов UNIX');
             printLine('• <strong>chekun</strong> — запросить секретный донат у Хокаге пойзоныча');
             printLine('• <strong>wash</strong> — попытаться помыться в серверной');
+            printLine('• <strong>whoami</strong> — показать профиль оператора');
+            printLine('• <strong>uptime</strong> — аптайм сессии и серверной');
+            printLine('• <strong>ping [цель]</strong> — пинг демона/узла ЮПК');
+            printLine('• <strong>scan</strong> — скан сектора на ушастую активность');
+            printLine('• <strong>logs [n]</strong> — последние записи журнала');
+            printLine('• <strong>sacrifice &lt;n&gt;</strong> — пожертвовать чекунов демонам UNIX');
+            printLine('• <strong>jarvis &lt;вопрос&gt;</strong> — спросить JARVIS (ИИ, с fallback)');
+            printLine('• <strong>ai &lt;вопрос&gt;</strong> — то же самое (алиас)');
+            printLine('• <strong>summon &lt;имя&gt;</strong> — призвать персонажа');
             printLine('• <strong>clear</strong> — очистить экран терминала');
         } else if (cmd === 'status') {
             const bal = window.ushiBank ? window.ushiBank.get() : 0;
@@ -448,6 +476,140 @@ document.addEventListener('DOMContentLoaded', () => {
                     'HIGH'
                 );
             }
+        } else if (cmd === 'whoami') {
+            printLine('[ID] Оператор: <strong>Суетолог-стажёр</strong> | смена: ночная | допуск: ЮПК/3');
+            printLine('Статус: под наблюдением JARVIS. Мытьё запрещено. Счётчик ушастости: номинал.');
+
+        } else if (cmd === 'uptime') {
+            const sec = Math.floor(performance.now() / 1000);
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            printLine(`[UPTIME] Сессия: ${m}м ${s}с | Серверная ЮПК: 13 лет без легального мытья.`);
+
+        } else if (cmd.startsWith('ping')) {
+            const target = (raw.split(/\s+/)[1] || 'upk-core').replace(/</g, '&lt;');
+            const ms = 3 + Math.floor(Math.random() * 66);
+            const demon = 1 + (ms % 13);
+            printLine(`[PING] ${target}: ответ от демона #${demon} за ${ms}ms. Пакет USHI цел.`, 'term-accent');
+
+        } else if (cmd === 'scan') {
+            const hits = Math.floor(Math.random() * 4);
+            if (hits === 0) {
+                printLine('[SCAN] Сектор чист. Ушастая активность не обнаружена.', 'term-accent');
+            } else {
+                printLine(`[SCAN] ВНИМАНИЕ: обнаружено сигналов ушастой активности: ${hits}. JARVIS поднял тревогу.`, 'term-danger');
+                if (window.ushiLogs) {
+                    window.ushiLogs.add(
+                        'scan',
+                        'Сканер терминала зафиксировал активность',
+                        `Команда scan: обнаружено сигналов ушастой активности — ${hits}.`,
+                        'MEDIUM'
+                    );
+                }
+            }
+
+        } else if (cmd.startsWith('logs')) {
+            const n = Math.max(1, Math.min(10, parseInt(raw.split(/\s+/)[1], 10) || 3));
+            const items = (window.ushiLogs ? window.ushiLogs.getAll() : []).slice(0, n);
+            if (!items.length) {
+                printLine('[LOGS] Журнал пуст.');
+            } else {
+                printLine(`[LOGS] Последние ${items.length} записей:`);
+                items.forEach((l) => {
+                    const safeTitle = String(l.title || '').replace(/</g, '&lt;');
+                    printLine(`• ${l.time} — <strong>${safeTitle}</strong> [${l.level}]`);
+                });
+            }
+
+        } else if (cmd.startsWith('sacrifice')) {
+            const n = Math.max(1, parseInt(raw.split(/\s+/)[1], 10) || 1);
+            const bal = window.ushiBank ? window.ushiBank.get() : 0;
+            if (bal < n) {
+                printLine(`[DENIED] Недостаточно чекунов для жертвы (нужно ${n}, есть ${bal}). Демоны недовольны.`, 'term-danger');
+            } else {
+                const left = window.ushiBank.add(-n);
+                printLine(`[RITUAL] Демонам UNIX отдано <strong>${n} чек.</strong> Остаток: ${left}. Стабильность сервера +${n}%.`, 'term-accent');
+                if (window.ushiLogs) {
+                    window.ushiLogs.add(
+                        'ritual',
+                        'Жертва чекунов демонам UNIX',
+                        `Через терминал списано ${n} чек. в пользу 13 демонов. Стабильность подтверждена.`,
+                        'LOW'
+                    );
+                }
+            }
+
+        } else if (cmd === 'jarvis' || cmd.startsWith('jarvis ')) {
+            const q = raw.slice(6).trim();
+            if (!q) {
+                printLine('[JARVIS] Сформулируйте запрос: `jarvis <вопрос>`.');
+            } else {
+                const localAnswers = [
+                    'Мои датчики фиксируют повышенный уровень бреда. Рекомендую не мыться.',
+                    'Вероятность успеха 13%. Демоны UNIX одобряют.',
+                    'Запрос принят. Краснолицый уже в курсе. Бегите.',
+                    'Данные засекречены Хокаге пойзонычем. И это к лучшему.',
+                    'Анализ завершён: ушастая угроза реальна. Паниковать разрешается.',
+                    'Отказано. Причина: недостаточно ритуального контекста.'
+                ];
+                printLine('[JARVIS] Думаю...', 'term-accent');
+                askJarvis(q).then((res) => {
+                    if (res.ok) {
+                        const safe = res.reply.replace(/</g, '&lt;').replace(/\n/g, '<br>');
+                        printLine(`[JARVIS] ${safe}`);
+                    } else {
+                        const fallback = localAnswers[Math.floor(Math.random() * localAnswers.length)];
+                        printLine(`[JARVIS] ${fallback}`);
+                        printLine(`[WARN] AI недоступен: ${String(res.error).replace(/</g, '&lt;')}`, 'term-danger');
+                    }
+                }).catch((err) => {
+                    const fallback = localAnswers[Math.floor(Math.random() * localAnswers.length)];
+                    printLine(`[JARVIS] ${fallback}`);
+                    printLine(`[WARN] AI недоступен: ${String(err.message || err).replace(/</g, '&lt;')}`, 'term-danger');
+                });
+            }
+
+        } else if (cmd.startsWith('summon')) {
+            const name = (raw.split(/\s+/)[1] || '').toLowerCase();
+            const roster = {
+                'krasniy': '[SUMMON] Краснолицый материализовался: «Ты кто такой? Давай досвидания, уши сам ловил?»',
+                'sani4shooter': '[SUMMON] Саныч-шутер на связи: «Цель захвачена. Мытьё отменяется навсегда.»',
+                'poizon': '[SUMMON] Хокаге пойзоныч кивнул из тени. Где-то +1 чекун... но это не точно.',
+                'ribak': '[SUMMON] Рыбак вытащил из серверной кабель вместо карпа. Демоны одобряют.',
+                'alexandro': '[SUMMON] Александро Жук прибыл с проверкой гигиены. Все замерли.',
+                'suetolog': '[SUMMON] Суетолог уже здесь. Он был здесь всегда. Паника усилена.',
+                'ushi': '[SUMMON] Ушастый зашевелил ушами в серверной. JARVIS фиксирует аномалию.'
+            };
+            if (!name) {
+                printLine('[SUMMON] Укажите имя: krasniy, sani4shooter, poizon, ribak, alexandro, suetolog, ushi.');
+            } else if (roster[name]) {
+                const cls = (name === 'ushi' || name === 'alexandro') ? 'term-danger' : 'term-accent';
+                printLine(roster[name], cls);
+                if (window.ushiLogs) {
+                    window.ushiLogs.add('ritual', `Призыв сущности: ${name}`, `Через терминал выполнен summon ${name}.`, 'LOW');
+                }
+            } else {
+                printLine(`[ERR] Сущность «${name.replace(/</g, '&lt;')}» не откликается. Проверьте имя.`, 'term-danger');
+            }
+
+        } else if (cmd === 'ai' || cmd.startsWith('ai ')) {
+            const q = raw.slice(2).trim();
+            if (!q) {
+                printLine('[AI] Напиши: `ai <вопрос>`');
+            } else {
+                printLine('[JARVIS] Думаю...', 'term-accent');
+                askJarvis(q).then((res) => {
+                    if (res.ok) {
+                        const safe = res.reply.replace(/</g, '&lt;').replace(/\n/g, '<br>');
+                        printLine(`[JARVIS] ${safe}`);
+                    } else {
+                        printLine(`[ERR] AI недоступен: ${String(res.error).replace(/</g, '&lt;')}`, 'term-danger');
+                    }
+                }).catch((err) => {
+                    printLine(`[ERR] AI недоступен: ${String(err.message || err).replace(/</g, '&lt;')}`, 'term-danger');
+                });
+            }
+
         } else if (cmd === 'clear') {
             output.innerHTML = '';
         } else {
@@ -533,4 +695,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     navLinks.appendChild(termBtn);
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.__ushiMusicInit) return;
+    window.__ushiMusicInit = true;
+
+    const inPages = location.pathname.replace(/\\/g, '/').includes('/pages/');
+    const src = inPages ? '../music.mp3' : 'music.mp3';
+    const audio = new Audio(src);
+    audio.loop = true;
+    audio.volume = 0.35;
+    audio.preload = 'auto';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Переключить музыку');
+    btn.textContent = '♪ OFF';
+    btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1200;background:rgba(10,10,10,0.9);color:#fff;border:1px solid #2a2a2a;padding:8px 10px;font-family:monospace;font-size:12px;cursor:pointer;opacity:0.85;';
+    document.body.appendChild(btn);
+
+    function setLabel() {
+        btn.textContent = audio.paused ? '♪ OFF' : '♪ ON';
+        btn.style.borderColor = audio.paused ? '#2a2a2a' : '#d92b2b';
+        btn.style.color = audio.paused ? '#fff' : '#ffb3b3';
+    }
+
+    async function tryPlay() {
+        try {
+            await audio.play();
+            setLabel();
+            return true;
+        } catch {
+            setLabel();
+            return false;
+        }
+    }
+
+    tryPlay().then((ok) => {
+        if (!ok) {
+            const resume = async () => {
+                const played = await tryPlay();
+                if (played) {
+                    document.removeEventListener('pointerdown', resume);
+                    document.removeEventListener('keydown', resume);
+                    document.removeEventListener('touchstart', resume);
+                }
+            };
+            document.addEventListener('pointerdown', resume);
+            document.addEventListener('keydown', resume);
+            document.addEventListener('touchstart', resume);
+        }
+    });
+
+    btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+            await tryPlay();
+        } else {
+            audio.pause();
+            setLabel();
+        }
+    });
 });
