@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>USHI Systems | Logs</title>
+    <title>USHI Systems | USHI Architecture</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -15,9 +15,9 @@
             </a>
             <div class="nav-links">
                 <a href="../index.html">HOME</a>
-                <a href="ushi.html">USHI</a>
+                <a href="ushi.html" class="active">USHI</a>
                 <a href="about.html">About USHI</a>
-                <a href="logs.html" class="active">LOGS</a>
+                <a href="logs.html">LOGS</a>
                 <a href="burmalda.html">БУРМАЛДА</a>
                 <a href="exam.html">EXAM</a>
             </div>
@@ -26,107 +26,110 @@
 
     <main>
         <section class="container">
-            <div class="badge">ЖУРНАЛ ПЕРЕХВАТА // USHI-LOG</div>
-            <h1>Логи перехвата</h1>
-            <p class="subtitle">Лента фейковых, но абсолютно правдоподобных событий, зафиксированных локаторами УШИ в серверной и коридорах ЮПК.</p>
+            <div class="hero-grid">
+                <div>
+                    <div class="badge">ЛОКАТОРЫ СЕРВЕРНОЙ // МОДЕЛЬ УШАСТЫЙ</div>
+                    <h1>Акустические локаторы серии УШИ</h1>
+                    <p class="subtitle">Подробная техническая документация локаторов Югорского Пацанского Колледжа. Приемники работают в пассивном режиме даже во время шаманства над демонами UNIX-систем и завоза чекунов.</p>
+                </div>
 
-            <div class="log-filters">
-                <button class="filter-btn active" data-filter="all">ВСЕ</button>
-                <button class="filter-btn" data-filter="chekun">ЧЕКУН</button>
-                <button class="filter-btn" data-filter="water">ВОДА</button>
-                <button class="filter-btn" data-filter="ritual">ШАМАНСТВО</button>
+                <div class="media-frame">
+                    <img src="../img/ushastiy.jpg" alt="Объект Ушастый">
+                    <div class="media-caption">
+                        <span>ОБЪЕКТ: УШАСТЫЙ</span>
+                        <span>СТАТУС: НА ПРОСЛУШКЕ</span>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="log-list" id="log-list">
-                <article class="log-entry" data-type="water">
-                    <div class="log-time">14:07:22</div>
-                    <div><span class="incident-type type-water">ВОДА</span></div>
-                    <div class="log-msg">
-                        <h3>Попытка помыться — пресечена</h3>
-                        <p>Датчик влажности зафиксировал шум воды в секторе Б. Александро Жук выехал по адресу, отговорка не принята.</p>
-                    </div>
-                    <div class="log-severity sev-high">HIGH</div>
-                </article>
+        <section class="container" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Аппаратные характеристики</h2>
+                <p>Сравнительные показатели сенсорной системы в суровых условиях серверной.</p>
+            </div>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Значение</th>
+                        <th>Примечание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Рабочий диапазон частот</td>
+                        <td>12 Гц - 28 кГц</td>
+                        <td>Фиксирует звон чекуна в рюкзаке</td>
+                    </tr>
+                    <tr>
+                        <td>Эффективная площадь захвата</td>
+                        <td>До 140 кв. метров</td>
+                        <td>Покрывает всю серверную без мертвых зон</td>
+                    </tr>
+                    <tr>
+                        <td>Детектор водных процедур</td>
+                        <td>Активен всегда</td>
+                        <td>Мгновенно передает сигнал главному шутеру при попытке помыться</td>
+                    </tr>
+                    <tr>
+                        <td>Фильтрация отговорок</td>
+                        <td>Нейросетевой модуль JARVIS </td>
+                        <td>Распознает «я просто помыться выходил» с точностью 100%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
 
-                <article class="log-entry" data-type="chekun">
-                    <div class="log-time">13:42:09</div>
-                    <div><span class="incident-type type-chekun">ЧЕКУН</span></div>
-                    <div class="log-msg">
-                        <h3>Звон чекуна в аудитории 3.14 — пеленгован</h3>
-                        <p>Ушастый уловил характерный звон тары в рюкзаке на заднем ряду ИСиП. Координаты переданы Краснолицему.</p>
+        <section class="container" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Реестр объектов</h2>
+                <p>Зафиксированные объекты наблюдения системы USHI. Каждый объект внесён в базу по итогам полевых инцидентов.</p>
+            </div>
+            <div class="grid-3">
+                <div class="team-card">
+                    <img src="../img/ushastiy.jpg" alt="Объект Ушастый">
+                    <div class="team-card-body">
+                        <span class="team-role">ОБЪЕКТ-01 // АКТИВЕН</span>
+                        <h3>УШАСТЫЙ</h3>
+                        <p>Базовый акустический локатор. Фиксирует звон чекунов, шум воды и подозрительное шевеление на задних рядах ИСиП.</p>
                     </div>
-                    <div class="log-severity sev-high">HIGH</div>
-                </article>
+                </div>
+                <div class="team-card">
+                    <img src="../img/palpi.png" alt="Объект Палпи">
+                    <div class="team-card-body">
+                        <span class="team-role">ОБЪЕКТ-02 // НЕСТАБИЛЬНЫЙ</span>
+                        <h3>ПАЛПИ</h3>
+                        <p>Мелкий, но шумный объект. Появляется внезапно, создаёт лишнюю активность и путает показания датчиков. Требует постоянного визуального контроля.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="../img/suetolog.jpg" alt="Объект Суетолог">
+                    <div class="team-card-body">
+                        <span class="team-role">ОБЪЕКТ-03 // ХАОТИЧНЫЙ</span>
+                        <h3>СУЕТОЛОГ</h3>
+                        <p>Источник несанкционированной суеты в радиусе серверной. Провоцирует ложные тревоги, ускоряет движение чекунов и мешает ритуалам UNIX.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="../img/ribak.jpg" alt="Объект Рыбак">
+                    <div class="team-card-body">
+                        <span class="team-role">ОБЪЕКТ-04 // В ПОЛЕ</span>
+                        <h3>РЫБАК</h3>
+                        <p>Тихий добытчик информации. Долго сидит, ждёт и вылавливает нужные метаданные из мутного потока. Опасен терпением.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <article class="log-entry" data-type="ritual">
-                    <div class="log-time">12:15:47</div>
-                    <div><span class="incident-type type-ritual">ШАМАНСТВО</span></div>
-                    <div class="log-msg">
-                        <h3>Несанкционированный ритуал над демонами UNIX</h3>
-                        <p>Зафиксирован самовольный рестарт сервиса без одобрения старшего оператора. Демоны успокоены, лог записан.</p>
-                    </div>
-                    <div class="log-severity sev-med">MEDIUM</div>
-                </article>
-
-                <article class="log-entry" data-type="chekun">
-                    <div class="log-time">11:03:31</div>
-                    <div><span class="incident-type type-chekun">ЧЕКУН</span></div>
-                    <div class="log-msg">
-                        <h3>Скрытый провоз чекунов — перехвачен</h3>
-                        <p>Пакет с металлической тарой обнаружен при проходе в серверную. Хокаге пойзоныч прибыл на точку за 12 секунд.</p>
-                    </div>
-                    <div class="log-severity sev-high">HIGH</div>
-                </article>
-
-                <article class="log-entry" data-type="water">
-                    <div class="log-time">10:44:05</div>
-                    <div><span class="incident-type type-water">ВОДА</span></div>
-                    <div class="log-msg">
-                        <h3>Подозрительный всплеск в раковине</h3>
-                        <p>JARVIS распознал звук открытого крана. Объект заявил «руки просто сполоснуть». Запрос отклонён, инцидент записан.</p>
-                    </div>
-                    <div class="log-severity sev-med">MEDIUM</div>
-                </article>
-
-                <article class="log-entry" data-type="ritual">
-                    <div class="log-time">09:58:18</div>
-                    <div><span class="incident-type type-ritual">ШАМАНСТВО</span></div>
-                    <div class="log-msg">
-                        <h3>Плановый ритуал перезагрузки демонов</h3>
-                        <p>Оператор демонов UNIX провёл согласованный перезапуск. Все 13 демонов вернулись на пост, uptime сохранён.</p>
-                    </div>
-                    <div class="log-severity sev-low">LOW</div>
-                </article>
-
-                <article class="log-entry" data-type="chekun">
-                    <div class="log-time">09:21:54</div>
-                    <div><span class="incident-type type-chekun">ЧЕКУН</span></div>
-                    <div class="log-msg">
-                        <h3>Массовый завоз тары в корпус</h3>
-                        <p>Локаторы зафиксировали серию из 7 звонов в течение минуты. Логист чекунов вызван для разбирательства.</p>
-                    </div>
-                    <div class="log-severity sev-med">MEDIUM</div>
-                </article>
-
-                <article class="log-entry" data-type="water">
-                    <div class="log-time">08:36:02</div>
-                    <div><span class="incident-type type-water">ВОДА</span></div>
-                    <div class="log-msg">
-                        <h3>Ложная тревога: конденсат с трубы</h3>
-                        <p>Сенсор сработал на капли, но визуальный контроль подтвердил отсутствие водных процедур. Статус: ложноположительное.</p>
-                    </div>
-                    <div class="log-severity sev-low">LOW</div>
-                </article>
-
-                <article class="log-entry" data-type="ritual">
-                    <div class="log-time">08:05:40</div>
-                    <div><span class="incident-type type-ritual">ШАМАНСТВО</span></div>
-                    <div class="log-msg">
-                        <h3>Попытка вызвать демона без мандата</h3>
-                        <p>Студент ИСиП открыл терминал и набрал запрещённую команду. Сессия завершена, доступ к серверной ограничен.</p>
-                    </div>
-                    <div class="log-severity sev-high">HIGH</div>
-                </article>
+        <section class="container" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Симулятор акустического перехвата</h2>
+                <p>Проверьте, дойдет ли звон до Ушастого или сигнал перехватят кураторы.</p>
+            </div>
+            <div class="simulator">
+                <div class="sim-output" id="console-output">[SYSTEM READY] Ожидание входящего аудиосигнала с задних рядов ИСиП...</div>
+                <button class="btn-primary" onclick="runTest()">Симулировать звон</button>
             </div>
         </section>
     </main>
