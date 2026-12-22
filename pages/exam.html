@@ -1,13 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>USHI Systems | Exam </title>
+    <title>USHI Systems | Exam</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
-       <nav>
+    <nav>
         <div class="nav-container">
             <a href="../index.html" class="logo">
                 USHI.HACK
@@ -27,13 +27,18 @@
         <section class="container">
             <div class="badge">ВАЛИДАЦИЯ УШЕЙ // АТТЕСТАЦИЯ</div>
             <h1>Аттестация канала перехвата ушей</h1>
-            <p class="subtitle"> Удерживайте шлюз на траектории входящих USHI-пакетов для исключения потерь в потоке телеметрии.</p>
+            <p class="subtitle">Удерживайте шлюз на траектории входящих USHI-пакетов для исключения потерь в потоке телеметрии. Каждые 10 ушей приносят +5 чекунов.</p>
             <div class="exam-wrapper" id="exam-stage">
                 <div class="exam-hud">
                     <div class="hud-group">
+                        
                         <div class="hud-metric">
                             <span class="hud-label">Перехвачено ушей</span>
                             <span class="hud-value accent" id="hud-captured">0</span>
+                        </div>
+                        <div class="hud-metric">
+                            <span class="hud-label">Заработано чекунов</span>
+                            <span class="hud-value" style="color: #fbbf24;" id="hud-earned">0</span>
                         </div>
                         <div class="hud-metric">
                             <span class="hud-label">Целостность анала</span>
@@ -45,7 +50,7 @@
                         </div>
                     </div>
                     <div class="hud-metric" style="align-items: flex-end;">
-                        <span class="hud-label">Потери ушей </span>
+                        <span class="hud-label">Потери ушей</span>
                         <div class="loss-indicators" id="loss-pips">
                             <div class="loss-pip"></div>
                             <div class="loss-pip"></div>
@@ -58,7 +63,7 @@
                 <div class="exam-overlay" id="overlay-start">
                     <div class="exam-overlay-card">
                         <h3>Запуск поимки ушей</h3>
-                        <p>Перемещайте мешок вдоль базовой линии для перехвата входящих USHI-пакетов. Допустимый порог потерь: 5 пакетов.</p>
+                        <p>Перемещайте мешок вдоль базовой линии для перехвата входящих USHI-пакетов. За каждые 10 ушей начисляется +5 чекунов. Допустимый порог потерь: 5 пакетов.</p>
                         <button class="btn-primary" id="btn-start-exam">Начать экзамен</button>
                     </div>
                 </div>
@@ -66,7 +71,10 @@
                     <div class="exam-overlay-card">
                         <h3>НЕАТТЕСТАЦИЯ</h3>
                         <p id="gameover-summary">Превышен допустимый лимит потерь USHI-пакетов.</p>
-                        <button class="btn-primary" id="btn-restart-exam">Повторить попытку</button>
+                        <div class="btn-group" style="justify-content: center;">
+                            <button class="btn-primary" id="btn-restart-exam">Повторить попытку</button>
+                            <a href="burmalda.html" class="btn-secondary">В Бурмалду</a>
+                        </div>
                     </div>
                 </div>
                 <div class="loss-flash" id="loss-flash">
@@ -77,19 +85,18 @@
                 </div>
                 <div id="udp-canvas-container"></div>
                 <div class="exam-controls-hint">
-                    <span>УПРАВЛЕНИЕ: КУРСОР МЫШИ ИЛИ КЛАВИШИ [A / D]</span>
+                    <span>УПРАВЛЕНИЕ: КУРСОР МЫШИ, ПАЛЕЦ ИЛИ КЛАВИШИ [A / D]</span>
                 </div>
             </div>
         </section>
     </main>
+
     <script src="../js/main.js"></script>
     <script>
-const host = 'cdnjs' + '.cloudflare' + '.com';
-const url = 'https://' + host + '/ajax/libs/three.js/r128/three.min.js';
-document.write('<scr' + 'ipt src="' + url + '"><\/scr' + 'ipt>');
-</script>
-
-
+        const host = 'cdnjs' + '.cloudflare' + '.com';
+        const url = 'https://' + host + '/ajax/libs/three.js/r128/three.min.js';
+        document.write('<scr' + 'ipt src="' + url + '"><\/scr' + 'ipt>');
+    </script>
     <script>
         const container = document.getElementById('udp-canvas-container');
         const overlayStart = document.getElementById('overlay-start');
@@ -97,6 +104,7 @@ document.write('<scr' + 'ipt src="' + url + '"><\/scr' + 'ipt>');
         const btnStart = document.getElementById('btn-start-exam');
         const btnRestart = document.getElementById('btn-restart-exam');
         const hudCaptured = document.getElementById('hud-captured');
+        const hudEarned = document.getElementById('hud-earned');
         const hudIntegrity = document.getElementById('hud-integrity');
         const hudRate = document.getElementById('hud-rate');
         const lossPips = document.querySelectorAll('#loss-pips .loss-pip');
@@ -135,6 +143,13 @@ document.write('<scr' + 'ipt src="' + url + '"><\/scr' + 'ipt>');
             playTone(1320, 0.14, 'triangle', 0.05);
             if (navigator.vibrate) navigator.vibrate(25);
         }
+        function playBonusFx() {
+            ensureAudio();
+            playTone(587.33, 0.14, 'triangle', 0.09);
+            setTimeout(() => playTone(880, 0.16, 'triangle', 0.09), 70);
+            setTimeout(() => playTone(1174.66, 0.24, 'sine', 0.1), 140);
+            if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
+        }
         function playLossFx() {
             ensureAudio();
             playTone(180, 0.28, 'sawtooth', 0.08, 60);
@@ -153,6 +168,7 @@ document.write('<scr' + 'ipt src="' + url + '"><\/scr' + 'ipt>');
         const MAX_LOSSES = 5;
         let isRunning = false;
         let capturedCount = 0;
+        let earnedChekuns = 0;
         let lostCount = 0;
         let difficulty = 1.0;
         let spawnTimer = 0;
@@ -323,58 +339,97 @@ document.write('<scr' + 'ipt src="' + url + '"><\/scr' + 'ipt>');
                     life: 1.0
                 });
                 scene.add(p);
-            }
-        }
-
-        function updateHud() {
-            hudCaptured.textContent = capturedCount;
-            const total = capturedCount + lostCount;
-            const integrity = total === 0 ? 100.0 : ((capturedCount / total) * 100);
-            hudIntegrity.textContent = integrity.toFixed(1) + '%';
-            hudRate.textContent = difficulty.toFixed(1) + 'x';
-            lossPips.forEach(function(pip, idx) {
-                if (idx < lostCount) {
-                    pip.classList.add('lost');
-                } else {
-                    pip.classList.remove('lost');
-                }
-            });
-        }
-
-        function startGame() {
-            ensureAudio();
-            packets.forEach(function(p) { scene.remove(p.mesh); });
-            packets.length = 0;
-            particles.forEach(function(pt) { scene.remove(pt.mesh); });
-            particles.length = 0;
-            capturedCount = 0;
-            lostCount = 0;
-            difficulty = 1.0;
-            spawnTimer = 0.2;
-            targetCollectorX = 0;
-            collectorGroup.position.x = 0;
-            updateHud();
-            overlayStart.classList.add('hidden');
-            overlayGameover.classList.add('hidden');
-            lossFlash.classList.remove('show');
-            isRunning = true;
-        }
-
+}
+}
+function updateHud() {
+hudCaptured.textContent = capturedCount;
+hudEarned.textContent = '+' + earnedChekuns;
+const total = capturedCount + lostCount;
+const integrity = total === 0 ? 100.0 : ((capturedCount / total) * 100);
+hudIntegrity.textContent = integrity.toFixed(1) + '%';
+hudRate.textContent = difficulty.toFixed(1) + 'x';
+lossPips.forEach(function(pip, idx) {
+if (idx < lostCount) {
+pip.classList.add('lost');
+} else {
+pip.classList.remove('lost');
+}
+});
+}
+function startGame() {
+ensureAudio();
+packets.forEach(function(p) { scene.remove(p.mesh); });
+packets.length = 0;
+particles.forEach(function(pt) { scene.remove(pt.mesh); });
+particles.length = 0;
+capturedCount = 0;
+earnedChekuns = 0;
+lostCount = 0;
+difficulty = 1.0;
+spawnTimer = 0.2;
+targetCollectorX = 0;
+collectorGroup.position.x = 0;
+updateHud();
+overlayStart.classList.add('hidden');
+overlayGameover.classList.add('hidden');
+lossFlash.classList.remove('show');
+isRunning = true;
+}
         function triggerGameOver() {
             isRunning = false;
             lossFlash.classList.remove('show');
-            gameoverSummary.textContent = 'Зафиксировано 5 потерь УШЕЙ. Успешно перехвачено ушей: ' + capturedCount + '. Максимальная плотность потока: ' + difficulty.toFixed(1) + 'x.';
+            const totalBalance = window.ushiBank ? window.ushiBank.get() : earnedChekuns;
+            gameoverSummary.textContent =
+                'Зафиксировано 5 потерь УШЕЙ. Перехвачено: ' + capturedCount +
+                '. Заработано: +' + earnedChekuns + ' чекун. (общий баланс: ' + totalBalance + ').';
             overlayGameover.classList.remove('hidden');
+
+            if (window.ushiLogs) {
+                if (earnedChekuns > 0) {
+                    window.ushiLogs.add(
+                        'chekun',
+                        'Аттестация завершена: фарм +' + earnedChekuns + ' чекун.',
+                        'Оператор перехватил ' + capturedCount + ' ушей на скорости ' + difficulty.toFixed(1) + 'x, но допустил 5 потерь. Краснолицый зачислил долю.',
+                        'MEDIUM'
+                    );
+                } else {
+                    window.ushiLogs.add(
+                        'water',
+                        'Провал аттестации канала — 5 потерь ушей',
+                        'Перехвачено всего ' + capturedCount + ' ушей (0 чекунов). Александро Жук зафиксировал дыру в периметре.',
+                        'HIGH'
+                    );
+                }
+            }
         }
 
-        btnStart.addEventListener('click', startGame);
-        btnRestart.addEventListener('click', startGame);
+btnStart.addEventListener('click', startGame);
+btnRestart.addEventListener('click', startGame);
+        function updateTargetFromClientX(clientX) {
+            const rect = container.getBoundingClientRect();
+            const normX = ((clientX - rect.left) / rect.width) * 2 - 1;
+            targetCollectorX = THREE.MathUtils.clamp(
+                normX * (FIELD_HALF_WIDTH + 0.5),
+                -FIELD_HALF_WIDTH,
+                FIELD_HALF_WIDTH
+            );
+        }
 
         container.addEventListener('mousemove', function(e) {
-            const rect = container.getBoundingClientRect();
-            const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            targetCollectorX = THREE.MathUtils.clamp(normX * (FIELD_HALF_WIDTH + 0.5), -FIELD_HALF_WIDTH, FIELD_HALF_WIDTH);
+            updateTargetFromClientX(e.clientX);
         });
+
+        container.addEventListener('touchstart', function(e) {
+            if (!e.touches.length) return;
+            ensureAudio();
+            updateTargetFromClientX(e.touches[0].clientX);
+        }, { passive: true });
+
+        container.addEventListener('touchmove', function(e) {
+            if (!e.touches.length) return;
+            e.preventDefault();
+            updateTargetFromClientX(e.touches[0].clientX);
+        }, { passive: false });
 
         const keys = { left: false, right: false };
         window.addEventListener('keydown', function(e) {
@@ -386,90 +441,85 @@ document.write('<scr' + 'ipt src="' + url + '"><\/scr' + 'ipt>');
             if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
         });
 
-        window.addEventListener('resize', function() {
-            if (!container.clientWidth || !container.clientHeight) return;
-            camera.aspect = container.clientWidth / container.clientHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(container.clientWidth, container.clientHeight);
-        });
-
-        const clock = new THREE.Clock();
-
-        function animate() {
-            requestAnimationFrame(animate);
-            const dt = Math.min(clock.getDelta(), 0.05);
-            const keySpeed = 16.0;
-            if (keys.left) targetCollectorX -= keySpeed * dt;
-            if (keys.right) targetCollectorX += keySpeed * dt;
-            targetCollectorX = THREE.MathUtils.clamp(targetCollectorX, -FIELD_HALF_WIDTH, FIELD_HALF_WIDTH);
-
-            collectorGroup.position.x = THREE.MathUtils.lerp(collectorGroup.position.x, targetCollectorX, 14 * dt);
-            const tilt = (collectorGroup.position.x - targetCollectorX) * 0.18;
-            collectorGroup.rotation.z = THREE.MathUtils.clamp(tilt, -0.25, 0.25);
-            collectorLight.position.x = collectorGroup.position.x;
-
-            if (isRunning) {
-                difficulty = Math.min(2.6, 1.0 + capturedCount * 0.025);
-                spawnTimer -= dt;
-                if (spawnTimer <= 0) {
-                    spawnPacket();
-                    const baseInterval = Math.max(0.42, 1.18 / difficulty);
-                    spawnTimer = baseInterval * (0.75 + Math.random() * 0.5);
-                }
-
-                for (let i = packets.length - 1; i >= 0; i--) {
-                    const pkt = packets[i];
-                    pkt.mesh.position.z += pkt.speed * dt;
-                    pkt.cube.rotation.y += pkt.rotSpeed * dt;
-
-                    const dz = Math.abs(pkt.mesh.position.z - COLLECTOR_Z);
-                    const dx = Math.abs(pkt.mesh.position.x - collectorGroup.position.x);
-
-                    if (dz < 0.75 && dx < (COLLECTOR_WIDTH * 0.56)) {
-                        capturedCount++;
-                        spawnBurst(pkt.mesh.position, 0x38bdf8, 16);
-                        barMat.emissiveIntensity = 3.5;
-                        playCatchFx();
-                        scene.remove(pkt.mesh);
-                        packets.splice(i, 1);
-                        updateHud();
-                        continue;
-                    }
-
-                    if (pkt.mesh.position.z > COLLECTOR_Z + 1.1) {
-                        lostCount++;
-                        spawnBurst(pkt.mesh.position, 0xef4444, 22);
-                        playLossFx();
-                        showLossFlash();
-                        scene.remove(pkt.mesh);
-                        packets.splice(i, 1);
-                        updateHud();
-                        if (lostCount >= MAX_LOSSES) {
-                            triggerGameOver();
-                            break;
-                        }
-                    }
-                }
-            }
-
-            barMat.emissiveIntensity = THREE.MathUtils.lerp(barMat.emissiveIntensity, 1.6, 8 * dt);
-
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const pt = particles[i];
-                pt.life -= dt * 2.2;
-                if (pt.life <= 0) {
-                    scene.remove(pt.mesh);
-                    particles.splice(i, 1);
-                    continue;
-                }
-                pt.vel.y -= 12 * dt;
-                pt.mesh.position.addScaledVector(pt.vel, dt);
-                pt.mesh.scale.setScalar(pt.life);
-            }
-
-            renderer.render(scene, camera);
-        }
-
+window.addEventListener('resize', function() {
+if (!container.clientWidth || !container.clientHeight) return;
+camera.aspect = container.clientWidth / container.clientHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(container.clientWidth, container.clientHeight);
+});
+const clock = new THREE.Clock();
+function animate() {
+requestAnimationFrame(animate);
+const dt = Math.min(clock.getDelta(), 0.05);
+const keySpeed = 16.0;
+if (keys.left) targetCollectorX -= keySpeed * dt;
+if (keys.right) targetCollectorX += keySpeed * dt;
+targetCollectorX = THREE.MathUtils.clamp(targetCollectorX, -FIELD_HALF_WIDTH, FIELD_HALF_WIDTH);
+collectorGroup.position.x = THREE.MathUtils.lerp(collectorGroup.position.x, targetCollectorX, 14 * dt);
+const tilt = (collectorGroup.position.x - targetCollectorX) * 0.18;
+collectorGroup.rotation.z = THREE.MathUtils.clamp(tilt, -0.25, 0.25);
+collectorLight.position.x = collectorGroup.position.x;
+if (isRunning) {
+difficulty = Math.min(2.6, 1.0 + capturedCount * 0.025);
+spawnTimer -= dt;
+if (spawnTimer <= 0) {
+spawnPacket();
+const baseInterval = Math.max(0.42, 1.18 / difficulty);
+spawnTimer = baseInterval * (0.75 + Math.random() * 0.5);
+}
+for (let i = packets.length - 1; i >= 0; i--) {
+const pkt = packets[i];
+pkt.mesh.position.z += pkt.speed * dt;
+pkt.cube.rotation.y += pkt.rotSpeed * dt;
+const dz = Math.abs(pkt.mesh.position.z - COLLECTOR_Z);
+const dx = Math.abs(pkt.mesh.position.x - collectorGroup.position.x);
+if (dz < 0.75 && dx < (COLLECTOR_WIDTH * 0.56)) {
+capturedCount++;
+if (capturedCount % 10 === 0) {
+earnedChekuns += 5;
+if (window.ushiBank) window.ushiBank.add(5);
+spawnBurst(pkt.mesh.position, 0xfbbf24, 28);
+playBonusFx();
+} else {
+spawnBurst(pkt.mesh.position, 0x38bdf8, 16);
+playCatchFx();
+}
+barMat.emissiveIntensity = 3.5;
+scene.remove(pkt.mesh);
+packets.splice(i, 1);
+updateHud();
+continue;
+}
+if (pkt.mesh.position.z > COLLECTOR_Z + 1.1) {
+lostCount++;
+spawnBurst(pkt.mesh.position, 0xef4444, 22);
+playLossFx();
+showLossFlash();
+scene.remove(pkt.mesh);
+packets.splice(i, 1);
+updateHud();
+if (lostCount >= MAX_LOSSES) {
+triggerGameOver();
+break;
+}
+}
+}
+}
+barMat.emissiveIntensity = THREE.MathUtils.lerp(barMat.emissiveIntensity, 1.6, 8 * dt);
+for (let i = particles.length - 1; i >= 0; i--) {
+const pt = particles[i];
+pt.life -= dt * 2.2;
+if (pt.life <= 0) {
+scene.remove(pt.mesh);
+particles.splice(i, 1);
+continue;
+}
+pt.vel.y -= 12 * dt;
+pt.mesh.position.addScaledVector(pt.vel, dt);
+pt.mesh.scale.setScalar(pt.life);
+}
+renderer.render(scene, camera);
+}
         animate();
     </script>
 </body>
